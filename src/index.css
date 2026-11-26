@@ -1,0 +1,13 @@
+/* Mengatur semua elemen */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Mengatur seluruh halaman */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f1f4ff;
+  color: #17243c;
+}
