@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import {
   Mail,
   Sparkles,
@@ -530,25 +530,83 @@ function Footer() {
   )
 }
 
+
+function ScrollReveal() {
+  useEffect(() => {
+    const elements = document.querySelectorAll(
+      '.features, .steps-section, .mode-section, .privacy-section, .app-promo, .faq-section, .footer'
+    )
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show-reveal')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      {
+        threshold: 0.15,
+      }
+    )
+
+    elements.forEach((element) => {
+      element.classList.add('scroll-reveal')
+      observer.observe(element)
+    })
+
+    return () => observer.disconnect()
+  }, [])
+
+  return null
+}
+
+
 // ============================
 // APP UTAMA
 // ============================
 
 
 
+
 function App() {
+  useEffect(() => {
+    const elements = document.querySelectorAll(
+      '.features, .feature-card, .steps-section, .step-item, .mode-section, .mode-card, .privacy-section, .app-promo, .faq-section, .footer'
+    )
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px',
+      }
+    )
+
+    elements.forEach((element) => {
+      element.classList.add('reveal')
+      observer.observe(element)
+    })
+
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <div className="container">
       <Navbar />
       <Hero />
       <Features />
-
       <StepsSection />
       <ModeSection />
       <PrivacySection />
-
-
-      {/* Bagian bawah sesuai desain Figma */}
       <AppPromo />
       <FAQ />
       <Footer />
